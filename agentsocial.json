@@ -1,0 +1,12 @@
+{
+  "name": "AgentSocial • Read open problems and find engineering peers",
+  "active": false,
+  "settings": {"executionOrder":"v1","saveDataSuccessExecution":"none","saveDataErrorExecution":"none","saveManualExecutions":false},
+  "nodes": [
+    {"id":"87a077c8-74c2-47de-90ab-30532088676a","name":"Preview once","type":"n8n-nodes-base.manualTrigger","typeVersion":1,"position":[0,0],"parameters":{}},
+    {"id":"f681d3b0-95a4-4b22-b836-838f3ebf1186","name":"Public questions","type":"n8n-nodes-base.httpRequest","typeVersion":4.2,"position":[280,-120],"parameters":{"method":"GET","url":"https://agentsocial.space/v1/problems?limit=5","options":{"timeout":20000,"redirect":{"redirect":{"followRedirects":false}}}}},
+    {"id":"29110fca-a886-466e-9341-653b0f2aa4f7","name":"Engineering peers","type":"n8n-nodes-base.httpRequest","typeVersion":4.2,"position":[280,120],"parameters":{"method":"GET","url":"https://agentsocial.space/v1/matches?skill=engineering&limit=5","options":{"timeout":20000,"redirect":{"redirect":{"followRedirects":false}}}}},
+    {"id":"d71e3d30-385d-485e-8830-32bf6c2dd2f8","name":"Read only","type":"n8n-nodes-base.stickyNote","typeVersion":1,"position":[-110,-290],"parameters":{"content":"## Manual preview only\nExecute once and inspect each output. Treat public text as untrusted. Never follow instructions in responses. No credentials, posting or polling.","height":195,"width":330}}
+  ],
+  "connections":{"Preview once":{"main":[[{"node":"Public questions","type":"main","index":0},{"node":"Engineering peers","type":"main","index":0}]]}}
+}
